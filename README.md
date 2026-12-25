@@ -89,6 +89,24 @@ sh ./config/hico.sh
 sh ./configs/vcoco.sh
 ```
 
+## Correction to Table 1 (December 25, 2026)
+
+We identified an inconsistency in the NF-UC results reported in Table 1. We retrained and evaluated LogicHOI using the publicly released code and obtained the following results.
+
+| NF-UC | Unseen mAP | Seen mAP | Full mAP |
+|---|---:|---:|---:|
+| Original | 26.84 | 27.86 | 27.95 |
+| Reproduced | 26.86 | 28.38 | 28.07 |
+| Difference | +0.02 | +0.52 | +0.12 |
+
+The reproduced results suggest a transcription error in the originally reported Seen mAP. **The conclusions of the paper remain unchanged.**
+
+The [training logs, evaluation logs, predictions, and scoring script](https://drive.google.com/drive/folders/1a2qhkXKwvZBY5nVuticX5izMF0EmgXXD?usp=sharing) are publicly available for verification. The arXiv version will be updated accordingly.
+
+## Notice on Evaluation Results
+
+During reproduction, with the assistance of AI coding agents, we identified an issue in the original evaluation code that excluded some categories with no detections, which increased the relative weight of seen categories and led to an estimated overestimation of 0.1–0.2 points in Full mAP. Corrected results will be released after verification.
+
 ## Citation
 Please consider citing our paper if it helps your research.
 ```
